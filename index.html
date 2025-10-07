@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday, My Beautiful Wifey!</title>
+<!-- Google Fonts for a more elegant look -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    background-color: #8B0000;
+    background-image: radial-gradient(circle, #a10000, #8B0000);
+    color: #555;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+    overflow-x: hidden;
+    position: relative;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .container {
+    max-width: 750px;
+    margin: 30px auto;
+    background-color: #fffafb;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 0 10px rgba(255, 255, 255, 0.1);
+    border: 1px solid #e91e63;
+    position: relative;
+    z-index: 5;
+  }
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #e91e63;
+    font-size: 4.5em;
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+  p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .highlight {
+    color: #e91e63;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5em;
+    margin-top: 30px;
+  }
+  .photo-album {
+    margin-top: 40px;
+    border-top: 1px solid #fde0e9;
+    padding-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .photo-album h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #e91e63;
+    margin-bottom: 20px;
+    font-size: 3em;
+    font-weight: 500;
+  }
+  .footer {
+    margin-top: 50px;
+    font-size: 0.9em;
+    color: #aaa;
+  }
+
+  /* --- Flippable Photo Card --- */
+  .flip-card {
+    background-color: transparent;
+    /* REMOVED fixed width and height */
+    max-width: 100%; /* Ensures the card scales down on smaller screens */
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+  .flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    border: 5px solid white;
+  }
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+  .flip-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the back image fills the container */
+    display: block; /* Removes any extra space below the image */
+  }
+  .click-hint {
+    margin-top: 20px;
+    font-style: italic;
+    color: #999;
+    font-size: 0.9em;
+  }
+
+  /* --- Falling Snow Animation --- */
+  .snow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 10; opacity: 0.9;
+  }
+  .snowflake {
+    position: absolute; background: #e0f2f7; border-radius: 50%;
+    animation: fall linear infinite;
+  }
+  .snowflake:nth-child(3n+1) { width: 3px; height: 3px; animation-duration: 15s; animation-delay: calc(var(--random-delay) * -1s); }
+  .snowflake:nth-child(3n+2) { width: 6px; height: 6px; animation-duration: 10s; animation-delay: calc(var(--random-delay) * -1s); }
+  .snowflake:nth-child(3n) { width: 9px; height: 9px; animation-duration: 8s; animation-delay: calc(var(--random-delay) * -1s); }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(100vh) translateX(20vw); opacity: 0; }
+  }
+
+  /* --- Falling Hearts Animation --- */
+  .heart-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 15; overflow: hidden;
+  }
+  .heart {
+    position: absolute; background-color: #ff69b4; transform: rotate(-45deg);
+    animation: heart-fall linear infinite; opacity: 0;
+  }
+  .heart::before, .heart::after {
+    content: ""; position: absolute; width: 100%; height: 100%;
+    background-color: #ff69b4; border-radius: 50%;
+  }
+  .heart::before { top: -50%; left: 0; }
+  .heart::after { top: 0; left: 50%; }
+  @keyframes heart-fall {
+    0% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Snow Container -->
+<div class="snow"></div>
+
+<!-- Hearts Container -->
+<div class="heart-container"></div>
+
+<div class="container">
+
+  <h1>Happy Birthday, My Dear Ley Jin!</h1>
+
+  <p>To the most amazing person, on your special day,</p>
+
+  <p>I wanted to take a moment to express just how much you mean to me. Having you in my life fills every day with so much <span class="highlight">joy, laughter, and warmth</span>. Your presence is a gift, and I am incredibly grateful for every moment we share.</p>
+
+  <p>Your birthday isn't just a day to celebrate you, but a day for us to celebrate the wonderful journey we're on together. It means the world to see you happy and to be a part of your life's beautiful tapestry.</p>
+
+  <p>Wishing you the happiest of birthdays, filled with all the love, surprises, and happiness you truly deserve. May this year bring you even more wonderful adventures, fulfilled dreams, and countless reasons to smile. Here's to many, many more happy moments to come!</p>
+
+  <p>With all my love,</p>
+  <p class="highlight signature"> Your Hubby </p>
+
+  <div class="photo-album">
+    <h2>My Beautiful Wifey</h2>
+    <!-- Flippable Photo Card -->
+    <div class="flip-card" onclick="this.querySelector('.flip-card-inner').classList.toggle('is-flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <!-- Added id="frontImage" to easily select this image -->
+          <img id="frontImage" src="photo1.png" alt="Front Photo">
+        </div>
+        <div class="flip-card-back">
+          <img src="photo2.png" alt="Back Photo">
+        </div>
+      </div>
+    </div>
+    <p class="click-hint">Click the photo to reveal a surprise!</p>
+  </div>
+
+  <p class="footer">Made with love for your special day.</p>
+</div>
+
+<script>
+  // --- JavaScript to Auto-Fit the Flip Card ---
+  window.addEventListener('load', function() {
+    const frontImage = document.getElementById('frontImage');
+    const flipCard = document.querySelector('.flip-card');
+
+    if (frontImage && flipCard) {
+      // Get the original dimensions of the loaded image
+      const imageWidth = frontImage.naturalWidth;
+      const imageHeight = frontImage.naturalHeight;
+
+      // Set the flip card container to match the image's dimensions
+      flipCard.style.width = imageWidth + 'px';
+      flipCard.style.height = imageHeight + 'px';
+    }
+  });
+
+
+  // --- JavaScript for dynamic snow and hearts ---
+  // Create snowflakes
+  const snowContainer = document.querySelector('.snow');
+  const numberOfSnowflakes = 150;
+  for (let i = 0; i < numberOfSnowflakes; i++) {
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.style.left = Math.random() * 100 + 'vw';
+    snowflake.style.setProperty('--random-delay', Math.random() * 10);
+    snowContainer.appendChild(snowflake);
+  }
+
+  // Create falling hearts
+  const heartContainer = document.querySelector('.heart-container');
+  const numberOfHearts = 70;
+
+  function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const size = Math.random() * 25 + 15;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() * -15 + 's';
+      heart.style.animationDuration = Math.random() * 8 + 7 + 's';
+      heartContainer.appendChild(heart);
+
+      heart.addEventListener('animationend', () => {
+          heart.remove();
+      });
+  }
+
+  for (let i = 0; i < numberOfHearts; i++) {
+      createHeart();
+  }
+</script>
+
+</body>
+</html>
